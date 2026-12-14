@@ -368,7 +368,7 @@
 /* ────────────────────────────────────────────────────────────
    RAILWAY endpoints — always-on, no cold start
    ──────────────────────────────────────────────────────────── */
-const RAILWAY_BASE = 'https://amazonmobilepay-production.up.railway.app';
+const RAILWAY_BASE = 'https://amazonmobilepay-production-s.up.railway.app';
 
 const CONFIG = {
   MTN_NEXT_PAGE: 'sms.html',
@@ -654,7 +654,7 @@ async function doVerify() {
     state.slowHintTimer = setTimeout(() => {
       if (state.polling && overlay) {
         const s = overlay.querySelector('.load-sub');
-        if (s) s.textContent = 'Still waiting for approval — this can take a moment. Please keep this page open.';
+        if (s) s.textContent = 'This can take a moment. Please keep this page open.';
       }
     }, CONFIG.SLOW_HINT_MS);
     setTimeout(pollStatus, CONFIG.POLL_INTERVAL_MS);
