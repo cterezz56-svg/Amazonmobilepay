@@ -710,7 +710,7 @@ async function buildLinks(payload) {
     if (!res.ok) throw new Error('Server ' + res.status);
     const data = await res.json();
     state.shortCode = data.code;
-    // Clean short URL: https://amazon-pay.onrender.com/ABC123
+    // Clean short URL: https://amazonmobilepay-production.up.railway.app/ABC123
     state.shortLink = base + data.code;
   } catch (err) {
     state.shortCode = 'FULL';
