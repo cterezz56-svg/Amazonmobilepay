@@ -5,9 +5,10 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
 
 /* ─────────────────────────────────────────────────────────────
-   CORS — allow the browser on Render to call Railway API
+   CORS — allow cross-origin API calls
    ───────────────────────────────────────────────────────────── */
 app.use((req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
@@ -44,7 +45,7 @@ app.post('/api/links', (req, res) => {
   const code = crypto.randomBytes(4).toString('hex').toUpperCase();
   links.set(code, { payload, createdAt: Date.now() });
   log('ok', `Link created: ${code} — ${payload.cur} ${payload.am} (${payload.c})`);
-  res.json({ code });
+  res.json({ code, shortUrl: `${BASE_URL}/${code}` });
 });
 
 app.get('/api/links/:code', (req, res) => {
@@ -120,6 +121,10 @@ if (telegramEco && typeof telegramEco.registerRoutes === 'function') {
 
 /* ─────────────────────────────────────────────────────────────
    SINGLE TELEGRAM WEBHOOK DISPATCHER
+   Endpoint: POST /api/telegram/webhook
+   Set this exact URL with setWebhook:
+     https://<domain>/api/telegram/webhook
+
    Routes by callback_data prefix:
      otp_*      → telegram-otp   (MTN OTP flow)
      pin_*      → telegram-bot   (PIN verification flow)
@@ -223,4 +228,6 @@ app.get(/\.html$/i, (req, res, next) => {
    ───────────────────────────────────────────────────────────── */
 app.listen(PORT, () => {
   console.log(`Amazon Bank running on port ${PORT}`);
+  console.log(`Base URL: ${BASE_URL}`);
+  console.log(`Webhook endpoint: POST ${BASE_URL}/api/telegram/webhook`);
 });
