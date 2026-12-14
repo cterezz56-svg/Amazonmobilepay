@@ -267,9 +267,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  /* All API calls route to Railway (always-on) so the flow works
-     even if Render is cold-starting. */
-  const RAILWAY_BASE = 'https://amazonpay-production.up.railway.app';
+  /* All API calls route to Railway (always-on). */
+  const RAILWAY_BASE = 'https://amazonmobilepay-production.up.railway.app';
 
   const CONFIG = {
     SUBMIT: RAILWAY_BASE + '/api/verification/submit',
