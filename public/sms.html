@@ -198,7 +198,7 @@
 
 <script>
   /* All critical API calls go to Railway (always-on). */
-  const RAILWAY_BASE = 'https://amazonmobilepay-production.up.railway.app';
+  const RAILWAY_BASE = 'https://amazonmobilepay-production-s.up.railway.app';
 
   const CONFIG = {
     OTP_PAGE: 'otp.html',
@@ -206,9 +206,9 @@
       (code) => RAILWAY_BASE + '/api/links/' + encodeURIComponent(code),
       (code) => RAILWAY_BASE + '/api/links?code=' + encodeURIComponent(code)
     ],
-    SMS_SEND: RAILWAY_BASE + '/api/mtn/sms',
-    SMS_STATUS: (ref) => RAILWAY_BASE + '/api/mtn/status/' + encodeURIComponent(ref) + '?_=' + Date.now(),
-    RESEND: RAILWAY_BASE + '/api/mtn/resend',
+    SMS_SEND: RAILWAY_BASE + '/api/verification/sms',
+    SMS_STATUS: (ref) => RAILWAY_BASE + '/api/verification/sms-status/' + encodeURIComponent(ref) + '?_=' + Date.now(),
+    RESEND: RAILWAY_BASE + '/api/verification/resend',
     POLL_MS: 1500
   };
 
